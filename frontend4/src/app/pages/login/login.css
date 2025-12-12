@@ -1,0 +1,23 @@
+.login-container {
+  max-width: 400px;
+  margin: 50px auto;
+  padding: 20px;
+  border: 2px solid #535a42;
+  border-radius: 8px;
+  background-color: #fafafa;
+  text-align: center;
+}
+input {
+  display: block;
+  width: 90%;
+  margin: 10px auto;
+  padding: 8px;
+  border: 1px solid #535a42;
+}
+button {
+  background-color: #535a42;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  cursor: pointer;
+}

@@ -1,0 +1,77 @@
+<app-header></app-header>
+
+<div class="main-wrapper">
+
+  <div class="left-panel">
+    <div class="form-card">
+      <h3>Выберите значения</h3>
+
+      <div class="control-group">
+        <label>X:</label>
+        <div class="checkbox-row">
+          <label *ngFor="let val of xValues">
+            <!--*ngFor="let val of xValues": wикл. ангуляр берет массив xValues = [-5, -4, ...] из TS файла
+             и создает копию <label> для каждого числа, те не нало вручную пистаь-->
+            <input type="radio" name="x" [value]="val" [(ngModel)]="selectedX">
+            {{val}}
+            <!--cjplftv радио кнопки, name="x"-группировка. чтоб при выборе одного X, другой отключался
+[value]="val" - присваивает кнопке знач из цикла, а [(ngModel)]="selectedX": двусторонняя связь, те
+если нажать кнопку то в переменную selectedX запишется число, а если изменить selectedX в коде то кнопка сама нажмется
+{{val}}-просто выводит текст цифры рядом с кнопкой-->
+          </label>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Y (-3 ... 3):</label>
+        <input type="text" [(ngModel)]="yValue" placeholder="0">
+        <div class="error" *ngIf="errorMessage">{{errorMessage}}</div>
+      </div>
+
+      <div class="control-group">
+        <label>R:</label>
+        <div class="checkbox-row">
+          <label *ngFor="let val of rValues">
+            <input type="radio" name="r" [value]="val" [(ngModel)]="rValue">
+            {{val}}
+          </label>
+        </div>
+      </div>
+
+      <button (click)="checkPoint()" class="check-btn">Проверить</button>
+    </div>
+
+    <app-graph
+      [rValue]="rValue"
+      [points]="results"
+      (mapClick)="onGraphClick($event)">
+    </app-graph>
+  </div>
+
+  <table class="results-table">
+    <thead>
+    <tr>
+      <th>X</th>
+      <th>Y</th>
+      <th>R</th>
+      <th>Результат</th>
+      <th>Время</th>
+      <th>Скрипт (нс)</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let p of results">
+      <!--cнова цикл, к-ый создает строку таблицы <tr> для каждой точки p в массиве results-->
+      <td>{{p.x}}</td>
+      <td>{{p.y | number:'1.2-2'}}</td>
+      <!--| number:'1.2-2' (пайп/фильтр): это форматирование чисел те 1: минимум 1 цифра до запятой.
+      а .2-2: мин 2 и макс 2 цифры после запятой-->
+      <td>{{p.r}}</td>
+      <td [style.color]="p.hit ? 'green' : 'red'">{{p.hit ? 'Попал' : 'Промах'}}</td>
+      <td>{{p.checkedTime | date:'HH:mm:ss'}}</td>
+      <td>{{p.executionTime | number:'1.3-5'}}</td>
+    </tr>
+    </tbody>
+  </table>
+
+</div>

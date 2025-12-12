@@ -1,0 +1,153 @@
+/* это для всего контента на главной */
+.main-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  gap: 30px;
+}
+
+/* средняя часть-слева форма, справа график */
+.left-panel {
+  display: flex;
+  flex-direction: row; /* эт штукка чтобы рядом стояли форма и сама плоскоть */
+  justify-content: center;
+  align-items: flex-start;
+  gap: 50px;
+  width: 100%;
+  flex-wrap: wrap; /* чтобы переносились на маленьких экранах */
+}
+
+/* форма */
+.form-card {
+  background-color: transparent;
+  border: 1px solid #535a42;
+  border-radius: 8px;
+  padding: 30px;
+  min-width: 320px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.control-group label {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.checkbox-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.checkbox-row label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  background: #fafafa;
+  padding: 5px 10px;
+  border: 1px solid #535a42;
+  border-radius: 4px;
+  font-weight: normal;
+}
+
+.checkbox-row input {
+  accent-color: #535a42;
+}
+
+input[type="text"] {
+  padding: 10px;
+  border: 1px solid #535a42;
+  border-radius: 4px;
+  font-size: 16px;
+  background-color: #fafafa;
+  color: #535a42;
+}
+
+.error {
+  color: #e00000;
+  font-size: 14px;
+}
+
+.check-btn {
+  background-color: #535a42;
+  color: #fafafa;
+  border: none;
+  padding: 12px;
+  font-size: 18px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  margin-top: 10px;
+}
+
+.check-btn:hover {
+  background-color: #444938;
+}
+
+.results-table {
+  width: 100%;
+  max-width: 1000px;
+  border-collapse: collapse;
+  border: 2px solid #535a42;
+  background-color: #fafafa;
+  margin-top: 20px;
+}
+
+.results-table th {
+  background-color: #939D7A;
+  color: white;
+  padding: 12px;
+  border: 1px solid #e0e0e0;
+}
+
+.results-table td {
+  padding: 10px;
+  border: 1px solid #ccc;
+  text-align: center;
+  color: #535a42;
+}
+
+.results-table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+/* планшетный режим 703px -1188px */
+@media (max-width: 1188px) {
+  .left-panel {
+    justify-content: space-around; /* Чуть плотнее */
+  }
+}
+
+/* мобильный режим <703px */
+@media (max-width: 703px) {
+  .left-panel {
+    flex-direction: column; /* чтобы эл встали в столбик */
+    align-items: center;
+  }
+
+  .form-card {
+    width: 100%; /* форма на всю ширину */
+  }
+
+  .results-table {
+    font-size: 14px; /* уменьшиала шрифт таблицы */
+  }
+
+  .results-table th:nth-child(5),
+  .results-table td:nth-child(5) {
+    display: none; /* скрываем колонку врмени на мобилках, чтобы влезло */
+  }
+}

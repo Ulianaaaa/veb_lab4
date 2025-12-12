@@ -1,0 +1,22 @@
+.header {
+  background-color: #fafafa;
+  border: 4px solid #535a42;
+  padding: 20px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+}
+h1, h3 {
+  color: #939D7A;
+  margin: 5px 0;
+
+}
+.logout-btn {
+  background: #535a42;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  cursor: pointer;
+}

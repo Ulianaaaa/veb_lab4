@@ -1,0 +1,11 @@
+<div class="header">
+  <div class="info">
+    <h1>Горелова Ульяна Андреевна</h1>
+    <h3>Группа: Р3211 | Вариант: 465591</h3>
+  </div>
+
+  <!-- кнопку показываем, ток если вошли -->
+  <button *ngIf="authService.isLoggedIn()" (click)="logout()" class="logout-btn">
+    Выйти
+  </button>
+</div>
